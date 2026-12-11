@@ -9,7 +9,7 @@ A sales data analysis project built on a small data warehouse in SQL Server. I t
 - **A stored procedure** (`usp_LoadWarehouse`) that rebuilds the whole warehouse inside a single transaction, so a failure halfway leaves the warehouse untouched.
 - **Four analysis queries** that answer the questions below.
   
-- ## Schema
+ ## Schema
 
 One fact table and five dimensions:
 
