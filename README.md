@@ -1,6 +1,11 @@
 # Sales Data Warehouse & Analysis
 
+
+![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-blue) ![ETL](https://img.shields.io/badge/ETL-SSIS-green) ![Model](https://img.shields.io/badge/model-star%20schema-orange)
+
 A sales data analysis project built on a small data warehouse in SQL Server. I took a raw sales file, loaded it into a staging table with SSIS, and modelled it into a star schema so I could answer business questions with SQL instead of guessing.
+
+![Star schema](star-schema.jpeg)
 
 ## What I built
 
