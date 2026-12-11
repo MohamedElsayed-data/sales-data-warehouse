@@ -1,1 +1,4 @@
-bin/nobj/n*.bakn
+.vs/
+bin/
+obj/
+*.bak
