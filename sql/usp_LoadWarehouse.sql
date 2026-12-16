@@ -63,6 +63,15 @@ BEGIN
       ON l.City = SUBSTRING(s.Location, CHARINDEX(', ', s.Location) + 2, 100)
      AND l.State = s.State AND l.PostalCode = s.PostalCode AND l.Region = s.Region;
 
+    -- Reconciliation: the INNER JOINs above drop rows silently, so compare counts
+    DECLARE @stgRows  INT = (SELECT COUNT(*) FROM stg.Orders);
+    DECLARE @factRows INT = (SELECT COUNT(*) FROM fact.FactSales);
+
+    IF @stgRows <> @factRows
+    BEGIN
+      RAISERROR('Row count mismatch: stg.Orders has %d rows but fact.FactSales has %d. Load rolled back.', 16, 1, @stgRows, @factRows);
+    END;
+
     COMMIT TRANSACTION;
   END TRY
   BEGIN CATCH
