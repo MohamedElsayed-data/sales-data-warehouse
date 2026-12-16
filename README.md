@@ -65,6 +65,4 @@ SQL Server, T-SQL, SSMS, SSIS.
 ## Data
 
 Tableau Sample Superstore, a public dataset. No company or client data is used.
-5. `analysis_queries.sql` holds the analysis queries.
 
-The load is a **full reload**: staging is truncated, then the procedure deletes the fact and the dimensions and rebuilds them. It is not an incremental load, which keeps it simple and repeatable at this size.
