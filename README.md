@@ -56,7 +56,7 @@ No. Furniture sells almost as much as Technology (742k) but earns only 18k. Its 
 It is not the whole category. Two sub-categories are losing money: Tables (-17,725) and Bookcases (-3,473). Without Tables, Furniture would have earned about 36k.
 
 **4. Is discounting the cause?**
-For Tables, yes. Sold at full price it makes money: 72 order lines, +13,276 profit. Every discount band loses money, and the 21-40% band is the worst at -19,589 over 129 order lines.
+It tracks it closely. Sold at full price, Tables makes money: 72 order lines, +13,276 profit. Every discount band loses money, and the 21-40% band is the worst at -19,589 over 129 order lines. That is a strong association, but it is a correlation in the data, not proof that the discount alone causes the loss.
 
 **5. Does the monthly sales trend match the profit trend?**
 
