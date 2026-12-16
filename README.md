@@ -11,7 +11,7 @@ A sales data analysis project built on a small data warehouse in SQL Server. I t
 
 - **7 tables**: a staging table (`stg.Orders`), five dimension tables and one fact table.
 - **An SSIS package** that loads the source file into staging, then calls a stored procedure that rebuilds the star schema.
-- **A stored procedure** (`usp_LoadWarehouse`) that rebuilds the whole warehouse inside a single transaction, so a failure halfway leaves the warehouse untouched.
+- **A stored procedure** (`usp_LoadWarehouse`) that rebuilds the whole warehouse inside a single transaction, so a failure halfway leaves the warehouse untouched. It also refuses to run on empty staging, checks that every staging row reached the fact table, and reseeds the identity columns so the surrogate keys come out identical on every reload.
 - **Five analysis queries** that answer the questions below.
   
  ## Schema

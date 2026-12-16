@@ -20,21 +20,42 @@ BEGIN
     DELETE FROM dim.DimLocation;
     DELETE FROM dim.DimShipMode;
 
+    -- Restart the identity counters so surrogate keys are the same on every reload
+    DBCC CHECKIDENT ('dim.DimCustomer', RESEED, 0) WITH NO_INFOMSGS;
+    DBCC CHECKIDENT ('dim.DimProduct',  RESEED, 0) WITH NO_INFOMSGS;
+    DBCC CHECKIDENT ('dim.DimShipMode', RESEED, 0) WITH NO_INFOMSGS;
+    DBCC CHECKIDENT ('dim.DimLocation', RESEED, 0) WITH NO_INFOMSGS;
+    DBCC CHECKIDENT ('fact.FactSales',  RESEED, 0) WITH NO_INFOMSGS;
+
+    -- The TOP + ORDER BY on each insert below makes the identity values
+    -- deterministic: SQL Server ignores ORDER BY on an INSERT...SELECT
+    -- unless a TOP is present.
+
     INSERT INTO dim.DimShipMode (ShipMode)
-    SELECT DISTINCT ShipMode FROM stg.Orders;
+    SELECT TOP (2147483647) ShipMode
+    FROM stg.Orders
+    GROUP BY ShipMode
+    ORDER BY ShipMode;
 
     INSERT INTO dim.DimCustomer (CustomerID, CustomerName, Segment)
-    SELECT CustomerID, MAX(CustomerName), MAX(Segment)
-    FROM stg.Orders GROUP BY CustomerID;
+    SELECT TOP (2147483647) CustomerID, MAX(CustomerName), MAX(Segment)
+    FROM stg.Orders
+    GROUP BY CustomerID
+    ORDER BY CustomerID;
 
     INSERT INTO dim.DimLocation (City, State, PostalCode, Region)
-    SELECT DISTINCT SUBSTRING(Location, CHARINDEX(', ', Location) + 2, 100),
+    SELECT TOP (2147483647)
+           SUBSTRING(Location, CHARINDEX(', ', Location) + 2, 100) AS City,
            State, PostalCode, Region
-    FROM stg.Orders;
+    FROM stg.Orders
+    GROUP BY SUBSTRING(Location, CHARINDEX(', ', Location) + 2, 100), State, PostalCode, Region
+    ORDER BY 1, 2, 4, 3;
 
     INSERT INTO dim.DimProduct (ProductID, ProductName, Category, SubCategory)
-    SELECT ProductID, MAX(ProductName), MAX(Category), MAX(SubCategory)
-    FROM stg.Orders GROUP BY ProductID;
+    SELECT TOP (2147483647) ProductID, MAX(ProductName), MAX(Category), MAX(SubCategory)
+    FROM stg.Orders
+    GROUP BY ProductID
+    ORDER BY ProductID;
 
     WITH Dates AS (
       SELECT CAST(MIN(OrderDate) AS date) AS d, CAST(MAX(OrderDate) AS date) AS mx
