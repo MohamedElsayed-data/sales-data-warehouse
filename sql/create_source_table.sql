@@ -20,6 +20,8 @@ GO
 
 IF OBJECT_ID('dbo.Orders', 'U') IS NULL
 BEGIN
+    -- Column names and types match the source CSV exactly as imported,
+    -- including Ship Date arriving as text; cleaning happens in the load.
     CREATE TABLE dbo.Orders (
         [Row ID]        FLOAT          NULL,
         [Order ID]      NVARCHAR(255)  NULL,

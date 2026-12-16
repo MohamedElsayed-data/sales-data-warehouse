@@ -3,13 +3,13 @@
 
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-blue) ![ETL](https://img.shields.io/badge/ETL-SSIS-green) ![Model](https://img.shields.io/badge/model-star%20schema-orange)
 
-A sales data analysis project built on a small data warehouse in SQL Server. I took a raw sales file, loaded it into a staging table with SSIS, and modelled it into a star schema so I could answer business questions with SQL instead of guessing.
+A sales data analysis project built on a small data warehouse in SQL Server. I imported a raw sales file into a source table, loaded it into a staging table with SSIS, and modelled it as a star schema so I could answer business questions with SQL instead of guessing.
 
 ![Star schema](star-schema.jpeg)
 
 ## What I built
 
-- **7 tables**: a staging table (`stg.Orders`), five dimension tables and one fact table.
+- **7 warehouse tables** in `SalesDW`: a staging table (`stg.Orders`), five dimension tables and one fact table, plus the raw source table `Sales.dbo.Orders` that SSIS reads from.
 - **An SSIS package** that reads the raw orders table (`Sales.dbo.Orders`), loads it into staging, then calls a stored procedure that rebuilds the star schema.
 - **A stored procedure** (`usp_LoadWarehouse`) that rebuilds the whole warehouse inside a single transaction, so a failure halfway leaves the warehouse untouched. It also refuses to run on empty staging, checks that every staging row reached the fact table with the same Sales and Profit totals, and reseeds the identity columns so the surrogate keys come out identical on every reload.
 - **Five analysis queries** that answer the questions below.
@@ -33,13 +33,14 @@ dim.DimLocation   632
 dim.DimShipMode   4
 ```
 
-## Before you run it
+## Prerequisites
 
-- SQL Server with a local default instance: the package connects to `Data Source=.`.
-- Visual Studio with the SQL Server Integration Services extension, to open the package.
-- The Tableau Sample Superstore CSV (the Orders sheet), 9,994 rows.
+- SQL Server with a local default instance, plus SSMS.
+- Visual Studio with the SQL Server Integration Services Projects extension, to open `SalesDWH/SalesDWH.slnx` and run `Package.dtsx`.
+- The package connects through the `MSOLEDBSQL19.1` provider with Windows authentication (Integrated Security), using two connection managers, `LocalHost.Sales` and `LocalHost.SalesDW`, both pointing at `Data Source=.`. Update them if your instance is named differently.
+- The Tableau Sample Superstore CSV, 9,994 rows, with these 20 columns in order: Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Location, State, Postal Code, Region, Product ID, Category, Sub-Category, Product Name, Sales, Quantity, Discount, Profit.
 
-The source table keeps the CSV's original column names (`[Row ID]`, `[Order ID]`, `[Sub-Category]`, ...). The package maps them to the clean names in `stg.Orders`, so leave them exactly as they are.
+`Location` combines country and city in one field, in the format `Country, City`. The source table keeps the CSV's original column names (`[Row ID]`, `[Order ID]`, `[Sub-Category]`, ...); SSIS maps them to the cleaned names in `stg.Orders` during the load.
 
 ## How it runs
 
@@ -47,7 +48,7 @@ The source table keeps the CSV's original column names (`[Row ID]`, `[Order ID]`
 2. `create_database.sql` creates the `SalesDW` database and the `stg`, `dim` and `fact` schemas.
 3. `create_tables.sql` creates staging, the dimensions and the fact table.
 4. `usp_LoadWarehouse.sql` creates the stored procedure that rebuilds the warehouse. Run it **before** the SSIS package, because the package calls it.
-5. The SSIS package reads `Sales.dbo.Orders`, loads it into `stg.Orders`, then executes `dbo.usp_LoadWarehouse`. Both connections point at the local default instance (`Data Source=.`); change them if your instance is named.
+5. The SSIS package reads `Sales.dbo.Orders`, loads it into `stg.Orders`, then executes `dbo.usp_LoadWarehouse`.
 6. `analysis_queries.sql` holds the analysis queries. Run them after a load.
 
 The load is a *full reload*: staging is truncated, then the procedure deletes the fact and the dimensions and rebuilds them. It is not an incremental load, which keeps it simple and repeatable at this size.
