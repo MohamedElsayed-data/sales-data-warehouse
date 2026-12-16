@@ -12,7 +12,7 @@ A sales data analysis project built on a small data warehouse in SQL Server. I t
 - **7 tables**: a staging table (`stg.Orders`), five dimension tables and one fact table.
 - **An SSIS package** that loads the source file into staging, then calls a stored procedure that rebuilds the star schema.
 - **A stored procedure** (`usp_LoadWarehouse`) that rebuilds the whole warehouse inside a single transaction, so a failure halfway leaves the warehouse untouched.
-- **Four analysis queries** that answer the questions below.
+- **Five analysis queries** that answer the questions below.
   
  ## Schema
 
@@ -58,7 +58,11 @@ It is not the whole category. Two sub-categories are losing money: Tables (-17,7
 **4. Is discounting the cause?**
 For Tables, yes. Sold at full price it makes money: 72 order lines, +13,276 profit. Every discount band loses money, and the 21-40% band is the worst at -19,589 over 129 order lines.
 
-**Takeaway:** the problem is not the Furniture category as a whole, it is the discount policy on Tables.
+**5. Does the monthly sales trend match the profit trend?**
+
+No. Sales grow across the four years: 14.2k in January 2014, 44.3k in May 2017, 118.4k in November 2017 (+52% on October). Profit does not follow the same line. January 2014 sold 14.2k and lost 2,450. March 2014 sold 55.7k but earned only 499, a 0.9% margin. And in 2017, September sold 87.9k for 11.0k profit while November sold 118.4k for 9.7k.
+
+**Takeaway:** sales volume hides the real story. The Furniture problem is the discount policy on Tables, and the monthly view shows the same pattern: the months that sell the most are not the months that earn the most.
 
 ## Tools
 
