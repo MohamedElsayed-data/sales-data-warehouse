@@ -10,11 +10,11 @@ A sales data analysis project built on a small data warehouse in SQL Server. I t
 ## What I built
 
 - **7 tables**: a staging table (`stg.Orders`), five dimension tables and one fact table.
-- **An SSIS package** that loads the source file into staging, then calls a stored procedure that rebuilds the star schema.
-- **A stored procedure** (`usp_LoadWarehouse`) that rebuilds the whole warehouse inside a single transaction, so a failure halfway leaves the warehouse untouched. It also refuses to run on empty staging, checks that every staging row reached the fact table, and reseeds the identity columns so the surrogate keys come out identical on every reload.
+- **An SSIS package** that reads the raw orders table (`Sales.dbo.Orders`), loads it into staging, then calls a stored procedure that rebuilds the star schema.
+- **A stored procedure** (`usp_LoadWarehouse`) that rebuilds the whole warehouse inside a single transaction, so a failure halfway leaves the warehouse untouched. It also refuses to run on empty staging, checks that every staging row reached the fact table with the same Sales and Profit totals, and reseeds the identity columns so the surrogate keys come out identical on every reload.
 - **Five analysis queries** that answer the questions below.
-  
- ## Schema
+
+## Schema
 
 One fact table and five dimensions:
 
@@ -35,12 +35,12 @@ dim.DimShipMode   4
 
 ## How it runs
 
-1. `create_database.sql` creates the `SalesDW` database and the `stg`, `dim` and `fact` schemas.
-2. `create_tables.sql` creates staging, the dimensions and the fact table.
-3. `usp_LoadWarehouse.sql` creates the stored procedure that rebuilds the warehouse. Run it **before** the SSIS package, because the package calls it.
-4. The SSIS package loads the source file into `stg.Orders`, then executes `dbo.usp_LoadWarehouse`.
-5. `analysis_queries.sql` holds the analysis queries. Run them after a load.
-
+1. `create_source_table.sql` creates the `Sales` database and the raw `dbo.Orders` table. Import the Superstore CSV into it: SSMS > right-click the `Sales` database > Tasks > Import Flat File, target `dbo.Orders`, tick "Use existing table". It should land 9,994 rows.
+2. `create_database.sql` creates the `SalesDW` database and the `stg`, `dim` and `fact` schemas.
+3. `create_tables.sql` creates staging, the dimensions and the fact table.
+4. `usp_LoadWarehouse.sql` creates the stored procedure that rebuilds the warehouse. Run it **before** the SSIS package, because the package calls it.
+5. The SSIS package reads `Sales.dbo.Orders`, loads it into `stg.Orders`, then executes `dbo.usp_LoadWarehouse`. Both connections point at the local default instance (`Data Source=.`); change them if your instance is named.
+6. `analysis_queries.sql` holds the analysis queries. Run them after a load.
 
 The load is a *full reload*: staging is truncated, then the procedure deletes the fact and the dimensions and rebuilds them. It is not an incremental load, which keeps it simple and repeatable at this size.
 
@@ -62,6 +62,8 @@ It tracks it closely. Sold at full price, Tables makes money: 72 order lines, +1
 
 No. Sales grow across the four years: 14.2k in January 2014, 44.3k in May 2017, 118.4k in November 2017 (+52% on October). Profit does not follow the same line. January 2014 sold 14.2k and lost 2,450. March 2014 sold 55.7k but earned only 499, a 0.9% margin. And in 2017, September sold 87.9k for 11.0k profit while November sold 118.4k for 9.7k.
 
+Comparing January 2014 with November 2017 spans different years, so part of that gap is seasonal. The September against November 2017 comparison stays inside one year, and the pattern still holds there: the bigger month earned less.
+
 **Takeaway:** sales volume hides the real story. The Furniture problem is the discount policy on Tables, and the monthly view shows the same pattern: the months that sell the most are not the months that earn the most.
 
 ## Tools
@@ -71,4 +73,3 @@ SQL Server, T-SQL, SSMS, SSIS.
 ## Data
 
 Tableau Sample Superstore, a public dataset. No company or client data is used.
-

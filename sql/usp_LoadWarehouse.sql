@@ -1,3 +1,6 @@
+USE SalesDW;
+GO
+
 CREATE OR ALTER PROCEDURE dbo.usp_LoadWarehouse
 AS
 BEGIN
@@ -84,13 +87,33 @@ BEGIN
       ON l.City = SUBSTRING(s.Location, CHARINDEX(', ', s.Location) + 2, 100)
      AND l.State = s.State AND l.PostalCode = s.PostalCode AND l.Region = s.Region;
 
-    -- Reconciliation: the INNER JOINs above drop rows silently, so compare counts
+    -- Reconciliation 1: the INNER JOINs above drop rows silently, so compare counts
     DECLARE @stgRows  INT = (SELECT COUNT(*) FROM stg.Orders);
     DECLARE @factRows INT = (SELECT COUNT(*) FROM fact.FactSales);
 
     IF @stgRows <> @factRows
     BEGIN
       RAISERROR('Row count mismatch: stg.Orders has %d rows but fact.FactSales has %d. Load rolled back.', 16, 1, @stgRows, @factRows);
+    END;
+
+    -- Reconciliation 2: a fan-out join can keep the row count while inflating the
+    -- money columns, so also check that Sales and Profit survived unchanged.
+    -- Cast to DECIMAL: RAISERROR cannot take a FLOAT as a substitution parameter,
+    -- so the message is built as text instead.
+    DECLARE @stgSales   DECIMAL(18,4) = (SELECT SUM(Sales)  FROM stg.Orders);
+    DECLARE @factSales  DECIMAL(18,4) = (SELECT SUM(Sales)  FROM fact.FactSales);
+    DECLARE @stgProfit  DECIMAL(18,4) = (SELECT SUM(Profit) FROM stg.Orders);
+    DECLARE @factProfit DECIMAL(18,4) = (SELECT SUM(Profit) FROM fact.FactSales);
+
+    IF ABS(ISNULL(@stgSales, 0) - ISNULL(@factSales, 0)) > 0.01
+       OR ABS(ISNULL(@stgProfit, 0) - ISNULL(@factProfit, 0)) > 0.01
+    BEGIN
+      DECLARE @msg NVARCHAR(4000) =
+          'Value mismatch: staging Sales/Profit '
+        + CONVERT(NVARCHAR(30), @stgSales)  + ' / ' + CONVERT(NVARCHAR(30), @stgProfit)
+        + ', fact ' + CONVERT(NVARCHAR(30), @factSales) + ' / ' + CONVERT(NVARCHAR(30), @factProfit)
+        + '. Load rolled back.';
+      RAISERROR(@msg, 16, 1);
     END;
 
     COMMIT TRANSACTION;
