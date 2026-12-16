@@ -1,3 +1,5 @@
+USE SalesDW;
+GO
 
 SELECT p.Category, SUM(f.Sales) AS TotalSales, SUM(f.Profit) AS TotalProfit
 FROM fact.FactSales f

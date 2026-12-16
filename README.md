@@ -35,10 +35,12 @@ dim.DimShipMode   4
 
 ## How it runs
 
-1. `create_database.sql` creates the databases.
-2. `create_tables.sql` creates staging, the dimensions and the fact table.
-3. The SSIS package loads the source file into `stg.Orders`, then executes `dbo.usp_LoadWarehouse`.
-4. analysis_queries.sql holds the analysis queries.
+1. create_database.sql creates the SalesDW database and the stg, dim and fact schemas.
+2. create_tables.sql creates staging, the dimensions and the fact table.
+3. usp_LoadWarehouse.sql creates the stored procedure that rebuilds the warehouse. Run it *before* the SSIS package, because the package calls it.
+4. The SSIS package loads the source file into stg.Orders, then executes dbo.usp_LoadWarehouse.
+5. analysis_queries.sql holds the analysis queries. Run them after a load.
+
 
 The load is a *full reload*: staging is truncated, then the procedure deletes the fact and the dimensions and rebuilds them. It is not an incremental load, which keeps it simple and repeatable at this size.
 

@@ -1,3 +1,6 @@
+USE SalesDW;
+GO
+
 CREATE TABLE dim.DimCustomer (
     CustomerKey   INT IDENTITY(1,1) PRIMARY KEY,
     CustomerID    NVARCHAR(20)  NOT NULL,
