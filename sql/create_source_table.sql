@@ -1,6 +1,12 @@
 -- Creates the raw source database that the SSIS package reads from.
 -- The package connects to the local default instance and expects a database
 -- called Sales, so this script builds it and the dbo.Orders table it reads.
+--
+-- The column names below are the ORIGINAL Superstore CSV headers, spaces and
+-- all. They have to stay that way: the SSIS package maps [Row ID] -> RowID,
+-- [Order ID] -> OrderID, [Sub-Category] -> SubCategory and so on into stg.Orders.
+-- Renaming them here breaks the package at validation.
+--
 -- Safe to re-run: it only creates what is missing.
 USE master;
 GO
@@ -15,26 +21,26 @@ GO
 IF OBJECT_ID('dbo.Orders', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.Orders (
-        RowID         FLOAT          NULL,
-        OrderID       NVARCHAR(255)  NULL,
-        OrderDate     DATETIME       NULL,
-        ShipDate      NVARCHAR(255)  NULL,
-        ShipMode      NVARCHAR(255)  NULL,
-        CustomerID    NVARCHAR(255)  NULL,
-        CustomerName  NVARCHAR(255)  NULL,
-        Segment       NVARCHAR(255)  NULL,
-        Location      NVARCHAR(255)  NULL,
-        State         NVARCHAR(255)  NULL,
-        PostalCode    FLOAT          NULL,
-        Region        NVARCHAR(255)  NULL,
-        ProductID     NVARCHAR(255)  NULL,
-        Category      NVARCHAR(255)  NULL,
-        SubCategory   NVARCHAR(255)  NULL,
-        ProductName   NVARCHAR(255)  NULL,
-        Sales         FLOAT          NULL,
-        Quantity      FLOAT          NULL,
-        Discount      FLOAT          NULL,
-        Profit        FLOAT          NULL
+        [Row ID]        FLOAT          NULL,
+        [Order ID]      NVARCHAR(255)  NULL,
+        [Order Date]    DATETIME       NULL,
+        [Ship Date]     NVARCHAR(255)  NULL,
+        [Ship Mode]     NVARCHAR(255)  NULL,
+        [Customer ID]   NVARCHAR(255)  NULL,
+        [Customer Name] NVARCHAR(255)  NULL,
+        [Segment]       NVARCHAR(255)  NULL,
+        [Location]      NVARCHAR(255)  NULL,
+        [State]         NVARCHAR(255)  NULL,
+        [Postal Code]   FLOAT          NULL,
+        [Region]        NVARCHAR(255)  NULL,
+        [Product ID]    NVARCHAR(255)  NULL,
+        [Category]      NVARCHAR(255)  NULL,
+        [Sub-Category]  NVARCHAR(255)  NULL,
+        [Product Name]  NVARCHAR(255)  NULL,
+        [Sales]         FLOAT          NULL,
+        [Quantity]      FLOAT          NULL,
+        [Discount]      FLOAT          NULL,
+        [Profit]        FLOAT          NULL
     );
 END;
 GO

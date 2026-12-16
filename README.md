@@ -33,6 +33,14 @@ dim.DimLocation   632
 dim.DimShipMode   4
 ```
 
+## Before you run it
+
+- SQL Server with a local default instance: the package connects to `Data Source=.`.
+- Visual Studio with the SQL Server Integration Services extension, to open the package.
+- The Tableau Sample Superstore CSV (the Orders sheet), 9,994 rows.
+
+The source table keeps the CSV's original column names (`[Row ID]`, `[Order ID]`, `[Sub-Category]`, ...). The package maps them to the clean names in `stg.Orders`, so leave them exactly as they are.
+
 ## How it runs
 
 1. `create_source_table.sql` creates the `Sales` database and the raw `dbo.Orders` table. Import the Superstore CSV into it: SSMS > right-click the `Sales` database > Tasks > Import Flat File, target `dbo.Orders`, tick "Use existing table". It should land 9,994 rows.
