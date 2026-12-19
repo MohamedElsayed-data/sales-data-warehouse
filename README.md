@@ -34,6 +34,22 @@ dim.DimLocation   632
 dim.DimShipMode   4
 ```
 
+### How the pipeline runs
+
+The SSIS package runs three steps in order. The Control Flow is deliberately thin: it orchestrates the load, while the transformation is done in T-SQL inside the stored procedure.
+
+![Control Flow](control-flow.jpeg)
+
+1. Truncate Staging - clears stg.Orders so every run is a full reload with no duplicates.
+2. Load Orders into Staging - copies the raw source table as is.
+3. Rebuild Warehouse - calls usp_LoadWarehouse, which rebuilds the dimensions and the fact table in a single transaction.
+
+The Data Flow is a straight copy from the source table into staging, with no transformations:
+
+![Data Flow](data-flow.jpeg)
+
+This is an ELT design, not ETL. Transformation happens in T-SQL inside the stored procedure rather than in SSIS components. That keeps the package simple and puts the business logic in one place that is version-controlled with the rest of the SQL.
+
 ## Prerequisites
 
 - SQL Server (local default instance) with SSMS, and Visual Studio with the SQL Server Integration Services Projects extension to open `SalesDWH/SalesDWH.slnx` and run `Package.dtsx`.
