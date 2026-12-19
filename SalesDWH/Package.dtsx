@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Package"
   DTS:PackageType="5"
-  DTS:VersionBuild="9"
-  DTS:VersionGUID="{16F936D3-69EF-4FB3-B0A4-16F9F50D9A21}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{E294CDAD-0189-4F72-A868-B0681F2302EA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -44,13 +44,13 @@
   <DTS:Variables />
   <DTS:Executables>
     <DTS:Executable
-      DTS:refId="Package\Data Flow Task"
+      DTS:refId="Package\Load Orders into Staging"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{CAD982C0-90D1-4EF3-8961-94B910006A7D}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Data Flow Task"
+      DTS:ObjectName="Load Orders into Staging"
       DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <DTS:Variables />
       <DTS:ObjectData>
@@ -58,11 +58,11 @@
           version="1">
           <components>
             <component
-              refId="Package\Data Flow Task\OLE DB Destination"
+              refId="Package\Load Orders into Staging\Destination Staging Orders"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="OLE DB Destination"
+              name="Destination Staging Orders"
               usesDispositions="true"
               version="4">
               <properties>
@@ -115,7 +115,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Data Flow Task\OLE DB Destination.Connections[OleDbConnection]"
+                  refId="Package\Load Orders into Staging\Destination Staging Orders.Connections[OleDbConnection]"
                   connectionManagerID="Package.ConnectionManagers[LocalHost.SalesDW]"
                   connectionManagerRefId="Package.ConnectionManagers[LocalHost.SalesDW]"
                   description="The OLE DB runtime connection used to access the database."
@@ -123,239 +123,239 @@
               </connections>
               <inputs>
                 <input
-                  refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Segment]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Segment]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Segment"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Segment]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Segment]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Segment]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Segment]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Location]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Location]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Location"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Location]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Location]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Location]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Location]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[State]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[State]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="State"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[State]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[State]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[State]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Region]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Region]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Region"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Region]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Region]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Category]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Category]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Category"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Category]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Category]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Sales]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Sales]"
                       cachedDataType="r8"
                       cachedName="Sales"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Sales]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Sales]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Sales]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Sales]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Quantity]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Quantity]"
                       cachedDataType="r8"
                       cachedName="Quantity"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Quantity]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Quantity]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Discount]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Discount]"
                       cachedDataType="r8"
                       cachedName="Discount"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Discount]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Discount]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Discount]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Discount]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Profit]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Profit]"
                       cachedDataType="r8"
                       cachedName="Profit"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Profit]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Profit]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Profit]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Profit]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Row ID]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Row ID]"
                       cachedDataType="r8"
                       cachedName="Row ID"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RowID]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Row ID]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[RowID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Row ID]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Order ID]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Order ID]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Order ID"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Order ID]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Order ID]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Order Date]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Order Date]"
                       cachedDataType="dbTimeStamp"
                       cachedName="Order Date"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[OrderDate]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Order Date]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[OrderDate]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Order Date]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Ship Date]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Ship Date]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Ship Date"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShipDate]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Ship Date]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[ShipDate]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Ship Date]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Ship Mode]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Ship Mode]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Ship Mode"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShipMode]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Ship Mode]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[ShipMode]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Ship Mode]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Customer ID]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Customer ID]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Customer ID"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Customer ID]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Customer ID]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Customer Name]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Customer Name]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Customer Name"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Customer Name]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Customer Name]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Postal Code]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Postal Code]"
                       cachedDataType="r8"
                       cachedName="Postal Code"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PostalCode]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Postal Code]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[PostalCode]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Postal Code]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Product ID]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Product ID]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Product ID"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Product ID]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Product ID]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Sub-Category]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Sub-Category]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Sub-Category"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SubCategory]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Sub-Category]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[SubCategory]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Sub-Category]" />
                     <inputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Product Name]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].Columns[Product Name]"
                       cachedDataType="wstr"
                       cachedLength="255"
                       cachedName="Product Name"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductName]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Product Name]" />
+                      externalMetadataColumnId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[ProductName]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Product Name]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RowID]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[RowID]"
                       dataType="r8"
                       name="RowID" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
                       dataType="wstr"
                       length="255"
                       name="OrderID" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[OrderDate]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[OrderDate]"
                       dataType="dbTimeStamp"
                       name="OrderDate" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShipDate]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[ShipDate]"
                       dataType="wstr"
                       length="255"
                       name="ShipDate" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ShipMode]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[ShipMode]"
                       dataType="wstr"
                       length="255"
                       name="ShipMode" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
                       dataType="wstr"
                       length="255"
                       name="CustomerID" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
                       dataType="wstr"
                       length="255"
                       name="CustomerName" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Segment]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Segment]"
                       dataType="wstr"
                       length="255"
                       name="Segment" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Location]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Location]"
                       dataType="wstr"
                       length="255"
                       name="Location" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[State]"
                       dataType="wstr"
                       length="255"
                       name="State" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[PostalCode]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[PostalCode]"
                       dataType="r8"
                       name="PostalCode" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Region]"
                       dataType="wstr"
                       length="255"
                       name="Region" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
                       dataType="wstr"
                       length="255"
                       name="ProductID" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Category]"
                       dataType="wstr"
                       length="255"
                       name="Category" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SubCategory]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[SubCategory]"
                       dataType="wstr"
                       length="255"
                       name="SubCategory" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductName]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[ProductName]"
                       dataType="wstr"
                       length="255"
                       name="ProductName" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Sales]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Sales]"
                       dataType="r8"
                       name="Sales" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
                       dataType="r8"
                       name="Quantity" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Discount]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Discount]"
                       dataType="r8"
                       name="Discount" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Profit]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input].ExternalColumns[Profit]"
                       dataType="r8"
                       name="Profit" />
                   </externalMetadataColumns>
@@ -363,22 +363,22 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\Load Orders into Staging\Destination Staging Orders.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load Orders into Staging\Destination Staging Orders.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load Orders into Staging\Destination Staging Orders.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load Orders into Staging\Destination Staging Orders.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -387,11 +387,11 @@
               </outputs>
             </component>
             <component
-              refId="Package\Data Flow Task\OLE DB Source"
+              refId="Package\Load Orders into Staging\Source Sales Orders"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="OLE DB Source"
+              name="Source Sales Orders"
               usesDispositions="true"
               version="7">
               <properties>
@@ -436,7 +436,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Data Flow Task\OLE DB Source.Connections[OleDbConnection]"
+                  refId="Package\Load Orders into Staging\Source Sales Orders.Connections[OleDbConnection]"
                   connectionManagerID="Package.ConnectionManagers[LocalHost.Sales]"
                   connectionManagerRefId="Package.ConnectionManagers[LocalHost.Sales]"
                   description="The OLE DB runtime connection used to access the database."
@@ -444,428 +444,428 @@
               </connections>
               <outputs>
                 <output
-                  refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output]"
+                  refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Row ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Row ID]"
                       dataType="r8"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Row ID]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Row ID]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Row ID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Row ID]"
                       name="Row ID"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Order ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Order ID]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Order ID]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Order ID]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Order ID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Order ID]"
                       name="Order ID"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Order Date]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Order Date]"
                       dataType="dbTimeStamp"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Order Date]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Order Date]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Order Date]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Order Date]"
                       name="Order Date"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Ship Date]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Ship Date]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Ship Date]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Ship Date]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Ship Date]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Ship Date]"
                       name="Ship Date"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Ship Mode]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Ship Mode]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Ship Mode]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Ship Mode]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Ship Mode]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Ship Mode]"
                       name="Ship Mode"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Customer ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Customer ID]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Customer ID]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Customer ID]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Customer ID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Customer ID]"
                       name="Customer ID"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Customer Name]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Customer Name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Customer Name]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Customer Name]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Customer Name]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Customer Name]"
                       name="Customer Name"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Segment]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Segment]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Segment]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Segment]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Segment]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Segment]"
                       name="Segment"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Location]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Location]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Location]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Location]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Location]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Location]"
                       name="Location"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[State]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[State]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[State]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[State]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[State]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[State]"
                       name="State"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Postal Code]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Postal Code]"
                       dataType="r8"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Postal Code]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Postal Code]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Postal Code]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Postal Code]"
                       name="Postal Code"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Region]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Region]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Region]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Region]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Region]"
                       name="Region"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Product ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Product ID]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Product ID]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Product ID]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Product ID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Product ID]"
                       name="Product ID"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Category]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Category]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Category]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Category]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Category]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Category]"
                       name="Category"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Sub-Category]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Sub-Category]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Sub-Category]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Sub-Category]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Sub-Category]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Sub-Category]"
                       name="Sub-Category"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Product Name]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Product Name]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Product Name]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Product Name]"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Product Name]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Product Name]"
                       name="Product Name"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Sales]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Sales]"
                       dataType="r8"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Sales]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Sales]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Sales]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Sales]"
                       name="Sales"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Quantity]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Quantity]"
                       dataType="r8"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Quantity]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Quantity]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Quantity]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Quantity]"
                       name="Quantity"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Discount]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Discount]"
                       dataType="r8"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Discount]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Discount]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Discount]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Discount]"
                       name="Discount"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Profit]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Profit]"
                       dataType="r8"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Profit]"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].Columns[Profit]"
+                      externalMetadataColumnId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Profit]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].Columns[Profit]"
                       name="Profit"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Row ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Row ID]"
                       dataType="r8"
                       name="Row ID" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Order ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Order ID]"
                       dataType="wstr"
                       length="255"
                       name="Order ID" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Order Date]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Order Date]"
                       dataType="dbTimeStamp"
                       name="Order Date" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Ship Date]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Ship Date]"
                       dataType="wstr"
                       length="255"
                       name="Ship Date" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Ship Mode]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Ship Mode]"
                       dataType="wstr"
                       length="255"
                       name="Ship Mode" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Customer ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Customer ID]"
                       dataType="wstr"
                       length="255"
                       name="Customer ID" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Customer Name]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Customer Name]"
                       dataType="wstr"
                       length="255"
                       name="Customer Name" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Segment]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Segment]"
                       dataType="wstr"
                       length="255"
                       name="Segment" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Location]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Location]"
                       dataType="wstr"
                       length="255"
                       name="Location" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[State]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[State]"
                       dataType="wstr"
                       length="255"
                       name="State" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Postal Code]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Postal Code]"
                       dataType="r8"
                       name="Postal Code" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Region]"
                       dataType="wstr"
                       length="255"
                       name="Region" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Product ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Product ID]"
                       dataType="wstr"
                       length="255"
                       name="Product ID" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Category]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Category]"
                       dataType="wstr"
                       length="255"
                       name="Category" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Sub-Category]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Sub-Category]"
                       dataType="wstr"
                       length="255"
                       name="Sub-Category" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Product Name]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Product Name]"
                       dataType="wstr"
                       length="255"
                       name="Product Name" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Sales]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Sales]"
                       dataType="r8"
                       name="Sales" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Quantity]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Quantity]"
                       dataType="r8"
                       name="Quantity" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Discount]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Discount]"
                       dataType="r8"
                       name="Discount" />
                     <externalMetadataColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Profit]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output].ExternalColumns[Profit]"
                       dataType="r8"
                       name="Profit" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Row ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Row ID]"
                       dataType="r8"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Row ID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Row ID]"
                       name="Row ID" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Order ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Order ID]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Order ID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Order ID]"
                       name="Order ID" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Order Date]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Order Date]"
                       dataType="dbTimeStamp"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Order Date]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Order Date]"
                       name="Order Date" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Ship Date]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Ship Date]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Ship Date]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Ship Date]"
                       name="Ship Date" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Ship Mode]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Ship Mode]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Ship Mode]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Ship Mode]"
                       name="Ship Mode" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Customer ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Customer ID]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Customer ID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Customer ID]"
                       name="Customer ID" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Customer Name]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Customer Name]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Customer Name]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Customer Name]"
                       name="Customer Name" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Segment]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Segment]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Segment]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Segment]"
                       name="Segment" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Location]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Location]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Location]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Location]"
                       name="Location" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[State]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[State]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[State]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[State]"
                       name="State" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Postal Code]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Postal Code]"
                       dataType="r8"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Postal Code]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Postal Code]"
                       name="Postal Code" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Region]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Region]"
                       name="Region" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Product ID]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Product ID]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Product ID]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Product ID]"
                       name="Product ID" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Category]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Category]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Category]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Category]"
                       name="Category" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Sub-Category]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Sub-Category]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Sub-Category]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Sub-Category]"
                       name="Sub-Category" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Product Name]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Product Name]"
                       dataType="wstr"
                       length="255"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Product Name]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Product Name]"
                       name="Product Name" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Sales]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Sales]"
                       dataType="r8"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Sales]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Sales]"
                       name="Sales" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Quantity]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Quantity]"
                       dataType="r8"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Quantity]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Quantity]"
                       name="Quantity" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Discount]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Discount]"
                       dataType="r8"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Discount]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Discount]"
                       name="Discount" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Profit]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Profit]"
                       dataType="r8"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Profit]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[Profit]"
                       name="Profit" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -876,22 +876,22 @@
           </components>
           <paths>
             <path
-              refId="Package\Data Flow Task.Paths[OLE DB Source Output]"
-              endId="Package\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              refId="Package\Load Orders into Staging.Paths[OLE DB Source Output]"
+              endId="Package\Load Orders into Staging\Destination Staging Orders.Inputs[OLE DB Destination Input]"
               name="OLE DB Source Output"
-              startId="Package\Data Flow Task\OLE DB Source.Outputs[OLE DB Source Output]" />
+              startId="Package\Load Orders into Staging\Source Sales Orders.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Execute SQL Task"
+      DTS:refId="Package\Rebuild Warehouse"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{47C6B2A6-3F71-4031-A424-20B573B0C134}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Execute SQL Task"
+      DTS:ObjectName="Rebuild Warehouse"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
@@ -902,13 +902,13 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Execute SQL Task 1"
+      DTS:refId="Package\Truncate Staging"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{07498072-2183-45CC-928F-362F337D60CA}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Execute SQL Task 1"
+      DTS:ObjectName="Truncate Staging"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
@@ -924,18 +924,18 @@
       DTS:refId="Package.PrecedenceConstraints[Constraint]"
       DTS:CreationName=""
       DTS:DTSID="{E7E1C761-121E-4686-8ED4-56EF21BED1AB}"
-      DTS:From="Package\Data Flow Task"
+      DTS:From="Package\Load Orders into Staging"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
-      DTS:To="Package\Execute SQL Task" />
+      DTS:To="Package\Rebuild Warehouse" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
       DTS:CreationName=""
       DTS:DTSID="{E54A9EF6-6C45-4E51-932A-CC737E822F26}"
-      DTS:From="Package\Execute SQL Task 1"
+      DTS:From="Package\Truncate Staging"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 1"
-      DTS:To="Package\Data Flow Task" />
+      DTS:To="Package\Load Orders into Staging" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -950,27 +950,31 @@
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="155,42"
-          Id="Package\Data Flow Task"
+          Size="201,42"
+          Id="Package\Load Orders into Staging"
           TopLeft="390,62" />
         <NodeLayout
-          Size="170,42"
-          Id="Package\Execute SQL Task"
-          TopLeft="580,66" />
+          Size="176,42"
+          Id="Package\Rebuild Warehouse"
+          TopLeft="630.666666666667,62.6666666666667" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\Truncate Staging"
+          TopLeft="96,62" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="545,85">
+          TopLeft="591,83.3333333333333">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="35,0"
+              EndConnector="39.6666666666666,0"
               Start="0,0"
-              End="27.5,0">
+              End="32.1666666666666,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="27.5,0" />
+                    End="32.1666666666666,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -979,24 +983,20 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="179,42"
-          Id="Package\Execute SQL Task 1"
-          TopLeft="96,62" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="275,83">
+          TopLeft="259,83">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="115,0"
+              EndConnector="131,0"
               Start="0,0"
-              End="107.5,0">
+              End="123.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="107.5,0" />
+                    End="123.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1009,32 +1009,32 @@
     </LayoutInfo>
   </Package>
   <TaskHost
-    design-time-name="Package\Data Flow Task">
+    design-time-name="Package\Load Orders into Staging">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="157,42"
-          Id="Package\Data Flow Task\OLE DB Source"
+          Size="181,42"
+          Id="Package\Load Orders into Staging\Source Sales Orders"
           TopLeft="136,93" />
         <NodeLayout
-          Size="177,42"
-          Id="Package\Data Flow Task\OLE DB Destination"
+          Size="211,42"
+          Id="Package\Load Orders into Staging\Destination Staging Orders"
           TopLeft="390,95" />
         <EdgeLayout
-          Id="Package\Data Flow Task.Paths[OLE DB Source Output]"
-          TopLeft="293,115">
+          Id="Package\Load Orders into Staging.Paths[OLE DB Source Output]"
+          TopLeft="317,115">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="97,0"
+              EndConnector="73,0"
               Start="0,0"
-              End="89.5,0">
+              End="65.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="89.5,0" />
+                    End="65.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1047,7 +1047,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Data Flow Task\OLE DB Destination">
+    design-time-name="Package\Load Orders into Staging\Destination Staging Orders">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1060,7 +1060,7 @@
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Data Flow Task\OLE DB Source">
+    design-time-name="Package\Load Orders into Staging\Source Sales Orders">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
